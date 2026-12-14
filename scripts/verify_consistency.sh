@@ -1,8 +1,4 @@
 #!/usr/bin/env bash
-# Verifies data consistency (run it after a load test, or any time): make verify
-#  1. scripts/verify_consistency.sql against wallet_db (ledger sums to zero, no negative balances, ...)
-#  2. end to end: every committed transfer reached RabbitMQ exactly once and produced exactly the
-#     expected notifications in notification_db; nothing is parked in a dead-letter queue.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
