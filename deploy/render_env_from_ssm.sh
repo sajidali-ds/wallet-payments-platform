@@ -1,10 +1,3 @@
-#!/usr/bin/env bash
-# Builds .env from AWS Systems Manager Parameter Store, so secrets never live in git or in your shell history.
-# Every parameter under the prefix becomes one variable: /wallet-platform/prod/JWT_SECRET -> JWT_SECRET=...
-# Needs an instance role that may call ssm:GetParametersByPath on that prefix (see docs/DEPLOYMENT.md).
-#
-#   bash deploy/render_env_from_ssm.sh            # writes ./.env (mode 600)
-#   SSM_PREFIX=/wallet-platform/staging bash deploy/render_env_from_ssm.sh /tmp/staging.env
 set -euo pipefail
 
 PREFIX="${SSM_PREFIX:-/wallet-platform/prod}"
