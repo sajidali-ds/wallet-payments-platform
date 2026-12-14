@@ -1,12 +1,4 @@
 // k6 load test: login, create transfers (unique Idempotency-Key each), read balance.
-//
-//   make loadtest-up && make create-admin EMAIL=admin@example.com
-//   ADMIN_EMAIL=admin@example.com ADMIN_PASSWORD=... make loadtest
-//   make verify && make loadtest-report
-//
-// Open model (constant-arrival-rate): k6 starts iterations at a FIXED rate no matter how slow the
-// system answers, so latency growth shows up as latency, not as hidden throughput loss. If the
-// system cannot keep up, k6 reports `dropped_iterations` instead of silently slowing down.
 import http from 'k6/http';
 import exec from 'k6/execution';
 import { check, fail } from 'k6';
@@ -80,8 +72,6 @@ function login(email, password) {
   return res.json('access_token');
 }
 
-// Runs once before the load: creates USERS funded accounts. Tokens expire after JWT_EXPIRE_MINUTES
-// (30 by default), so keep a run shorter than that.
 export function setup() {
   if (!ADMIN_EMAIL || !ADMIN_PASSWORD) {
     fail('ADMIN_EMAIL and ADMIN_PASSWORD are required (create the admin with: make create-admin EMAIL=...)');
