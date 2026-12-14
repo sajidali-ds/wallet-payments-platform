@@ -1,6 +1,3 @@
--- Data-consistency checks for wallet_db. ONE statement; every row is (check_name, violations, detail).
--- violations = 0 means the check passed. Rows named info_* are informational and always 0.
--- Run it with:  make verify   (scripts/verify_consistency.sh)   or   psql -d wallet_db -f this-file
 SELECT 'ledger_sums_to_zero' AS check_name,
        (SELECT CASE WHEN COALESCE(SUM(amount), 0) = 0 THEN 0 ELSE 1 END FROM ledger_entries)::bigint AS violations,
        'sum of all ledger entries = ' || (SELECT COALESCE(SUM(amount), 0) FROM ledger_entries)::text AS detail
