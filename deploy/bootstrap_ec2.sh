@@ -1,6 +1,3 @@
-#!/usr/bin/env bash
-# One-time setup of a fresh Ubuntu 24.04 EC2 instance: Docker Engine + Compose plugin, git, make, AWS CLI.
-# Run as the normal user (ubuntu):  bash deploy/bootstrap_ec2.sh   - then log out and back in.
 set -euo pipefail
 
 sudo apt-get update
