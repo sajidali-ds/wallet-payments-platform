@@ -1,10 +1,5 @@
 #!/usr/bin/env bash
-# End-to-end smoke test THROUGH THE GATEWAY. Needs the stack running: make up
-# It also follows one request id across gateway -> wallet-service -> notification-service logs.
-#
-# It creates two users and an ADMIN account (smoke-*@example.com) with a random password that exists
-# only for this run, and DEACTIVATES all of them when it finishes (also when it fails). Still: prefer
-# staging over production, and never reuse a fixed password for an admin.
+
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -15,8 +10,6 @@ PASSWORD="$(python3 -c 'import secrets; print(secrets.token_urlsafe(18))')"   # 
 TRACE="smoke-trace-${STAMP}"
 
 cleanup() {
-  # Deactivate every smoke account: they can no longer log in or use /auth/me.
-  # (A token already issued stays valid in wallet-service until it expires, 30 minutes by default.)
   local pg_user
   pg_user="${POSTGRES_USER:-$(grep -E '^POSTGRES_USER=' .env 2>/dev/null | cut -d= -f2- || true)}"
   [ -n "$pg_user" ] && docker compose exec -T postgres psql -U "$pg_user" -d auth_db -q \
