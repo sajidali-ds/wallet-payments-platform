@@ -1,12 +1,3 @@
-# Production overrides for a single EC2 host. Use together with the main file; the simplest way is to
-# put this line in .env so every `docker compose` command and every `make` target picks it up:
-#   COMPOSE_FILE=docker-compose.yml:deploy/docker-compose.prod.yml
-#
-# What it adds:
-#  * Caddy: TLS (automatic Let's Encrypt certificates) in front of the gateway. The ONLY container
-#    that listens on a public address. Everything else stays bound to 127.0.0.1 (see docker-compose.yml).
-#  * the real client IP for the gateway's /auth rate limit (deploy/realip.conf)
-#  * restart policies and log rotation, so a reboot or a chatty container cannot take the host down
 x-logging: &logging
   driver: json-file
   options:
