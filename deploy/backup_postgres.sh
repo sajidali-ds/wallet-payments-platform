@@ -1,8 +1,4 @@
-#!/usr/bin/env bash
-# Dumps the three databases (custom format) to $BACKUP_DIR, keeps 7 days, optionally copies to S3.
-#   S3_BUCKET=my-backup-bucket bash deploy/backup_postgres.sh
-# The three dumps are taken one after another, not as one atomic snapshot; for point-in-time recovery
-# use EBS snapshots (AWS Backup / Data Lifecycle Manager) or move Postgres to RDS.
+
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
